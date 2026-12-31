@@ -3,10 +3,12 @@ use crate::{
     prelude::*,
 };
 
+mod constraint;
+mod constraint_collider;
 mod scene;
-mod surface;
+pub use constraint::*;
+pub use constraint_collider::*;
 pub use scene::*;
-pub use surface::*;
 
 #[derive(Component)]
 pub struct Player;
@@ -75,7 +77,7 @@ pub fn move_camera(
 }
 
 pub(super) fn plugin(app: &mut App) {
-    app.add_plugins((scene::plugin, surface::plugin))
+    app.add_plugins((scene::plugin, constraint::plugin))
         .register_required_components::<PrimaryCamera, CameraState>()
         // Gravity isn't uniform in this game. Simulate using linear acceleration directly.
         .insert_resource(Gravity(Vec3::ZERO))

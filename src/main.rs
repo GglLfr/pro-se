@@ -15,7 +15,9 @@ pub mod prelude {
     };
 
     pub use avian3d::{
+        collider_tree::ColliderTrees,
         math::{Matrix3, Scalar, Vector3},
+        parry::math::Pose3,
         physics_transform::PhysicsTransformSystems,
         prelude::*,
     };

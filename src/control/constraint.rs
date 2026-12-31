@@ -1,8 +1,3 @@
-use avian3d::{
-    collider_tree::ColliderTrees,
-    parry::math::{Matrix, Pose3},
-};
-
 use crate::prelude::*;
 
 #[derive(Reflect, PhysicsLayer, Debug, Default, Clone, Copy)]
@@ -139,7 +134,7 @@ pub fn constrain_bodies(
         let local_y = local_z.cross(local_x);
 
         **position = point_at_surface;
-        *tangent = TangentSpace(Matrix::from_cols(local_x, local_y, local_z));
+        *tangent = TangentSpace(Matrix3::from_cols(local_x, local_y, local_z));
     });
 }
 
